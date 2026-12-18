@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#0b0e13">
+<title>سنترال الحكيم — نظام إدارة محل الموبايلات</title>
+<style>/*__CSS__*/</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="lgGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff3cf"/><stop offset=".45" stop-color="#e2bd55"/><stop offset=".8" stop-color="#c9a227"/><stop offset="1" stop-color="#8a6a12"/>
+    </linearGradient>
+    <linearGradient id="lgGreen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5fe89f"/><stop offset=".6" stop-color="#128a4c"/><stop offset="1" stop-color="#07542f"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<!-- ================= الشاشة الافتتاحية ================= -->
+<div id="splash" class="screen">
+  <div class="sp-3d">
+    <span class="sp-float1"></span><span class="sp-float2"></span><span class="sp-float3"></span><span class="sp-float4"></span>
+  </div>
+  <div class="sp-glow"></div>
+  <div class="sp-ring"></div>
+  <div class="sp-logo" id="splashLogo"></div>
+  <div class="sp-name" id="splashName">سنترال الحكيم</div>
+  <div class="sp-sub">للموبيلات الجديدة وكسر الزيرو والمستعملة</div>
+  <div class="sp-mgmt">إدارة الشيخ عمرو الحكيم</div>
+  <div class="sp-contact" id="splashContact"></div>
+  <div class="sp-bar"><i></i></div>
+</div>
+
+<!-- ================= شاشة تهيئة المدير (أول تشغيل فقط) ================= -->
+<div id="setup" class="screen hidden">
+  <div class="auth-wrap">
+    <div class="auth-logo" id="setupLogo"></div>
+    <h1 class="auth-title">تهيئة حساب المدير</h1>
+    <div class="auth-sub">إعداد آمن لأول تشغيل — كلمة المرور تُحفظ مشفّرة (SHA-256 + Salt) ولا تُخزَّن كنص مكشوف</div>
+    <div class="setup-hint">
+      اسم المستخدم الافتراضي للمدير: <b style="color:#ffe9a8">emadhamdy</b><br>
+      أنشئ كلمة مرور قوية للمدير (6 أحرف على الأقل) — تُحفظ مشفّرة ولا يمكن استعادتها من البرنامج، احتفظ بها في مكان آمن.
+    </div>
+    <div class="auth-err hidden" id="setupErr"></div>
+    <div class="auth-fld"><label>اسم المدير (كما يظهر في البرنامج)</label>
+      <input id="setupName" type="text" value="الشيخ عمرو الحكيم" autocomplete="off">
+    </div>
+    <div class="auth-fld"><label>اسم المستخدم</label>
+      <input id="setupUser" type="text" value="emadhamdy" readonly style="opacity:.8; direction:ltr; text-align:left">
+    </div>
+    <div class="auth-fld"><label>كلمة المرور</label>
+      <div class="inwrap"><input id="setupPw" type="password" placeholder="••••••••" autocomplete="new-password"><button type="button" class="eye-btn" id="setupEye"></button></div>
+    </div>
+    <div class="auth-fld"><label>تأكيد كلمة المرور</label>
+      <input id="setupPw2" type="password" placeholder="••••••••" autocomplete="new-password">
+    </div>
+    <button class="gbtn gold wide lg" id="setupBtn" style="margin-top:8px">إنشاء حساب المدير والدخول</button>
+    <div class="auth-foot">سنترال الحكيم — نظام إدارة محل الموبايلات</div>
+  </div>
+</div>
+
+<!-- ================= شاشة تسجيل الدخول ================= -->
+<div id="login" class="screen hidden">
+  <div class="auth-wrap">
+    <div class="auth-logo" id="loginLogo"></div>
+    <h1 class="auth-title">تسجيل الدخول</h1>
+    <div class="auth-sub">سنترال الحكيم — نظام إدارة محل الموبايلات</div>
+    <div class="auth-err hidden" id="loginErr"></div>
+    <div class="auth-ok hidden" id="loginOk"></div>
+    <div class="auth-fld">
+      <label>اسم المستخدم</label>
+      <select id="loginUser"></select>
+    </div>
+    <div class="auth-fld">
+      <label>كلمة المرور</label>
+      <div class="inwrap">
+        <input id="loginPw" type="password" placeholder="أدخل كلمة المرور" autocomplete="current-password">
+        <button type="button" class="eye-btn" id="loginEye" title="إظهار / إخفاء كلمة المرور"></button>
+      </div>
+    </div>
+    <button class="gbtn blue wide lg" id="loginBtn">تسجيل الدخول</button>
+    <div class="auth-foot" id="loginFoot">صلاحيات المستخدم يتم التحقق منها تلقائياً عند الدخول</div>
+  </div>
+  <div class="ticker-wrap"><div class="ticker-track" id="tickerTrack"></div></div>
+</div>
+
+<!-- ================= التطبيق ================= -->
+<div id="app" class="hidden">
+  <header id="topbar">
+    <div class="tb-row1">
+      <div class="brand" id="brandBtn" title="الرئيسية">
+        <div class="b-logo" id="topLogo"></div>
+        <div>
+          <div class="b-name" id="topShopName">سنترال الحكيم</div>
+          <div class="b-sub" id="topShopSub">إدارة الشيخ عمرو الحكيم</div>
+        </div>
+      </div>
+      <div class="tb-status">
+        <span id="netBadge" class="badge-net"><i class="dot"></i>متصل بالإنترنت</span>
+        <span id="remoteBadge" class="badge-remote hidden"></span>
+        <button id="stockChip" class="stock-chip hidden" type="button" title="عرض أصناف المخزون المنخفض"></button>
+        <span id="lastOpChip" class="last-op hidden"></span>
+        <button class="bell" id="bellBtn" title="الإشعارات وسجل العمليات"><span id="bellIc"></span><span id="bellCount" class="bell-count zero">0</span></button>
+        <span class="tb-user" id="tbUser"></span>
+        <button class="tb-btn" id="logoutBtn"><span id="logoutIc"></span><span>خروج</span></button>
+      </div>
+    </div>
+    <nav class="tb-row2" id="navStrip"></nav>
+  </header>
+  <main id="view"></main>
+  <button id="fabSave" class="gbtn green fab-save hidden"><span id="fabIc"></span><span class="lbl">حفظ</span></button>
+</div>
+
+<div id="toasts"></div>
+<script>/*__JS__*/</script>
+</body>
+</html>
